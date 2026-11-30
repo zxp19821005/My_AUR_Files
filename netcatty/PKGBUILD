@@ -1,8 +1,8 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=netcatty
 _pkgname=Netcatty
-pkgver=1.1.93
-_electronversion=42
+pkgver=1.1.96
+_electronversion=45
 _nodeversion=24
 pkgrel=1
 pkgdesc="AI-Powered SSH Client, SFTP Browser & Terminal Manager."
@@ -15,8 +15,8 @@ _ghurl="https://github.com/binaricat/Netcatty"
 license=('GPL-3.0-or-later')
 depends=(
 	"electron${_electronversion}"
-	'python'
 	'nodejs'
+	'imagemagick'
 )
 makedepends=(
 	'npm'
@@ -30,9 +30,9 @@ source=(
 	"${pkgname}.js"
 	"${pkgname}.sh"
 )
-sha256sums=('e375596abff9f1fa15e715d5aa020794dc876867be5cb12a8f7827692a2f78d2'
-			'4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
-			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums=('37c261403aabc7ee184a65383b8bc61290531476a5585ff12d2f991b4e15f1d9'
+            '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
+            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
 	local _d _f _t _bt= _best= _bs=0
 	while IFS= read -r _d; do
@@ -120,10 +120,6 @@ prepare() {
 	_set_electron_build_env
 	_set_npm_build_env
 	jq --arg ver "${SYSTEM_ELECTRON_VERSION}" '.devDependencies.electron = $ver' package.json > package.json.tmp && mv package.json.tmp package.json
-	cat > noop-hook.cjs << 'EOF'
-module.exports = function() {};
-module.exports.default = module.exports;
-EOF
 	export NODE_ENV=development
 	npm install
 	npm add async-exit-hook
@@ -135,6 +131,7 @@ build() {
 	_set_npm_build_env
 	export NODE_ENV=production
 	export NODE_OPTIONS=--disable-warning=DEP0190
+	npm run build:preload
 	npm run build:plugin-packages
 	npx vite build
 	local _archbuild=$([[ "${CARCH}" == "aarch64" ]] && echo arm64 || echo x64)
