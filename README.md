@@ -488,7 +488,7 @@
 |**elemental-notes**|[elemental-notes-git](https://github.com/zxp19821005/My_AUR_Files/tree/main/elemental-notes-git)|[elemental-notes-git](https://aur.archlinux.org/packages/elemental-notes-git)||
 |**elements-latex**|[elements-latex](https://github.com/zxp19821005/My_AUR_Files/tree/main/elements-latex)|[elements-latex](https://aur.archlinux.org/packages/elements-latex)||
 |**elemntary**|[elemntary-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/elemntary-bin)|[elemntary-bin](https://aur.archlinux.org/packages/elemntary-bin)||
-|**elephicon**|[elephicon](https://github.com/zxp19821005/My_AUR_Files/tree/main/elephicon)|[elephicon](https://aur.archlinux.org/packages/elephicon)||
+|**elephicon**|[elephicon](https://github.com/zxp19821005/My_AUR_Files/tree/main/elephicon)<br>[elephicon-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/elephicon-bin)|[elephicon](https://aur.archlinux.org/packages/elephicon)<br>[elephicon-bin](https://aur.archlinux.org/packages/elephicon-bin)||
 |**elevate**|[elevate-git](https://github.com/zxp19821005/My_AUR_Files/tree/main/elevate-git)|[elevate-git](https://aur.archlinux.org/packages/elevate-git)||
 |**embertune**|[embertune-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/embertune-bin)|[embertune-bin](https://aur.archlinux.org/packages/embertune-bin)||
 |**emsmediasystem**|[emsmediasystem-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/emsmediasystem-bin)|[emsmediasystem-bin](https://aur.archlinux.org/packages/emsmediasystem-bin)||
