@@ -2,7 +2,7 @@
 # 我参与维护及我个人维护的 AUR 列表
 | **软件包名** | GitHub 地址| AUR 地址|备注|
 | :----: | :----: | :----: | :----: |
-|**18xx-maker**|[18xx-maker-git](https://github.com/zxp19821005/My_AUR_Files/tree/main/18xx-maker-git)|[18xx-maker-git](https://aur.archlinux.org/packages/18xx-maker-git)||
+|**18xx-maker**|[18xx-maker-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/18xx-maker-bin)<br>[18xx-maker-git](https://github.com/zxp19821005/My_AUR_Files/tree/main/18xx-maker-git)|[18xx-maker-bin](https://aur.archlinux.org/packages/18xx-maker-bin)<br>[18xx-maker-git](https://aur.archlinux.org/packages/18xx-maker-git)||
 |**115-browser**|[115-browser-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/115-browser-bin)|自用版||
 |**360-media-viewer**|[360-media-viewer-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/360-media-viewer-bin)|[360-media-viewer-bin](https://aur.archlinux.org/packages/360-media-viewer-bin)||
 |**abstreet**|[abstreet-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/abstreet-bin)|[abstreet-bin](https://aur.archlinux.org/packages/abstreet-bin)||
