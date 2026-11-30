@@ -2,8 +2,8 @@
 pkgname=workbuddy-bin
 _pkgname=WorkBuddy
 _debname="cn.${pkgname%-bin}.otohime"
-pkgver=5.5.6
-_electronversion=39
+pkgver=5.11.6.44396970_0f347fd9
+_electronversion=37
 pkgrel=100
 pkgdesc="Work Smart,Not Hard"
 arch=(
@@ -11,7 +11,8 @@ arch=(
 	'x86_64'
 )
 url="https://www.workbuddy.cn/"
-_dlurl="https://github.com/kota-rina3/hokeshi"
+#_dlurl="https://github.com/kota-rina3/hokeshi"
+_dlurl="https://download.codebuddy.cn/workbuddy/saas"
 license=('AGPL-3.0-only')
 provides=("${pkgname%-bin}=${pkgver}")
 conflicts=("${pkgname%-bin}")
@@ -19,30 +20,34 @@ depends=(
 	"electron${_electronversion}"
 	'nodejs'
 	'python'
-	'python-click'
-	'python-httpx'
 	'python-requests'
 	'python-numpy'
-	'python-beautifulsoup4'
 	'python-pillow'
-)
-makedepends=(
-	'asar'
+	'python-attrs'
+	'python-keyring'
+	'python-cryptography'
+	'python-pip'
+	'python-legacy-cgi'
+	'python-filelock'
+	'python-pyopenssl'
+	'python-docutils'
+	'python-typing_extensions'
 )
 options=(
 	'!strip'
 	'!emptydirs'
 )
 source=(
+	#"better-sqlite3-13.0.3.tgz::https://registry.npmjs.org/better-sqlite3/-/better-sqlite3-13.0.3.tgz"
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_dlurl}/releases/download/${pkgname%-bin}-${pkgver}/${_debname}_${pkgver}_arm64.deb")
-source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_dlurl}/releases/download/${pkgname%-bin}-${pkgver}/${_debname}_${pkgver}_amd64.deb")
-sha256sums=('562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627'
-			'd1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904')
-sha256sums_aarch64=('644f12302f64035e1ac57a4ea9b8033a683a87a774a3e5fdd20c91413ac1e70e')
-sha256sums_x86_64=('1decff1c164eb3b9bd3ca33e1750ad10ccdeeeb1de17ba934315c5b41481a024')
+source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_dlurl}/linux-arm64-deb/WorkBuddy-linux-arm64-deb-${pkgver//_/-}.deb")
+source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_dlurl}/linux-x64-deb/WorkBuddy-linux-x64-deb-${pkgver//_/-}.deb")
+sha256sums=('9b44db11442dfcc296f91b4ff7f13448ae9d4f26da369f1a3f3b051c623cf90c'
+			'2017f2aebe86545afddf7de3d7c7027fc19c91ccf2f6ad76c5f5ced6b740bad1')
+sha256sums_aarch64=('d0785c00574c11914b9102936239d4cd29d5faaed8ec480f78cf33c1d0f2e9fd')
+sha256sums_x86_64=('2eefe5e1e777bc8412b8bfe60b9acb4ccba20595a8a4eedaf120119e3a156de8')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
@@ -56,66 +61,45 @@ _check_electron_version() {
 	echo -e "Electron version: \033[1;${c}m$_v$([[ $c -eq 31 ]] && echo " (expected $_electronversion)")\033[0m"
 }
 _install_icons() {
-	local _src="${1:-${srcdir}}" _name="${pkgname%-bin}" _icon _ext _size _dest
-	while IFS= read -r -d '' _icon; do
-		_ext="${_icon##*.}"
-		_size=$(echo "${_icon%/*}" | grep -oE '[0-9]+x[0-9]+|scalable' | head -1)
-		[[ -z "${_size}" ]] && _size=$([[ "${_ext}" == svg ]] && echo scalable || od -An -tu1 -j16 -N8 "${_icon}" 2>/dev/null | awk '{printf "%dx%d",$1*16777216+$2*65536+$3*256+$4,$5*16777216+$6*65536+$7*256+$8}')
-		[[ "${_size}" =~ ^[0-9]+x[0-9]+$ ]] || _size=scalable
-		_dest=$([[ "${_icon}" == */share/pixmaps/* ]] && echo pixmaps || echo "icons/hicolor/${_size}/apps")
-		install -Dm644 "${_icon}" "${pkgdir}/usr/share/${_dest}/${_name}.${_ext}"
-	done < <(find "${_src}" \( -path '*/share/icons/*' -o -path '*/share/pixmaps/*' -o -path '*entries/icons/*' \) -type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
+	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
+	while IFS= read -r -d '' _i; do
+		_e=${_i##*.}
+		_z=$(printf %s "${_i%/*}"|grep -oE '[0-9]+x[0-9]+(@[0-9]+x?)?|scalable'|tail -n1)
+		[[ $_z ]] || _z=$([[ $_e == svg ]]&&echo scalable||od -An -tx1 -j16 -N8 "$_i"| \
+		{ read a b c d e f g h; printf %dx%d 0x$a$b$c$d 0x$e$f$g$h; })
+		[[ $_z =~ ^[0-9]+x[0-9]+(@[0-9]+x?)?$ || $_z == scalable ]]||_z=scalable
+		install -Dm644 "$_i" "$pkgdir/usr/share/icons/hicolor/$_z/apps/$_n.$_e"
+	done < <(find "$_s" \( -path '*/share/icons/*' -o -path '*/share/pixmaps/*' \
+		-o -path '*entries/icons/*' \) -type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
+}
+_delete_other_arch_files() {
+	local _archrem=$([[ "${CARCH}" == "aarch64" ]] && echo x64 || echo arm)
+	find "$(_get_app_dir)" -mindepth 1 -type d \
+		\( -name '*darwin*' -o -name "*macos*" -o -name '*android*' -o -name "*bsd*" -o -name "*musl*" -o -name "*loong*" -o -name "*riscv*" -o -name 'win32*' -o -name "*ia32*" -o -name "*${_archrem}*" \) \
+		-prune -exec rm -rf {} +
+	find "$(_get_app_dir)" -mindepth 1 -type f \
+		\( -name '*darwin*.node' -o -name '*android*.node' -o -name 'win32*.node' -o -name "*ia32*.node" -o -name "*${_archrem}*.node" \) \
+		-prune -exec rm -rf {} +
+	rm -rf "$(_get_app_dir)/resources/default_app.asar"
 }
 prepare() {
 	sed -i -e "
 		s/@electronversion@/${_electronversion}/g
 		s/@appname@/${pkgname%-bin}/g
-	" "${srcdir}/${pkgname%-bin}.sh" "${srcdir}/${pkgname%-bin}.js"
+	" "${srcdir}/${pkgname%-bin}.sh"
 	bsdtar -xf "${srcdir}/data."*
-	local _appdir="$(_get_app_dir)"
 	_check_electron_version
-	sed -i -e "
-		s/Exec=\/opt\/apps\/${_debname}\/files\/${pkgname%-bin}/Exec=${pkgname%-bin} %U/g
-		s/Icon=\/opt\/apps\/${_debname}\/files\/resources\/${_pkgname}.png/Icon=${pkgname%-bin}/g
-		s/Categories=Office;/Categories=Network;Office;/g
-	" "${srcdir}/opt/apps/${_debname}/entries/applications/${_pkgname}.desktop"
-	rm -rf "${_appdir}/resources/elevate.exe"
-	rm -rf "${srcdir}/app.asar.unpacked"
-	asar e "${_appdir}/resources/app.asar" "${srcdir}/app.asar.unpacked" 2>/dev/null || true
-	local _archrem=$([[ "${CARCH}" == "aarch64" ]] && echo x64 || echo arm)
-	find "${_appdir}" "${srcdir}/app.asar.unpacked" -type d \
-		\( -name '*darwin*' -o -name '*android*' -o -name 'win32*' -o -name "*ia32*" -o -name "*${_archrem}*" \) \
-		-prune -exec rm -rf {} +
-	{ grep -rlIZF 'process.resourcesPath' "${srcdir}/app.asar.unpacked" || true; } \
-		| xargs -0 -r sed -i "s/process.resourcesPath/\'\/usr\/lib\/${pkgname%-bin}\'/g"
-	local _refdir="${_appdir}/resources/app.asar.unpacked"
-	while IFS= read -r -d '' _p; do
-		if [[ -f "${srcdir}/app.asar.unpacked/${_p}" ]]; then
-			chmod --reference="${_refdir}/${_p}" "${srcdir}/app.asar.unpacked/${_p}"
-		fi
-	done < <(find "${_refdir}" -type f -perm /111 -printf '%P\0' 2>/dev/null)
-	local _bundle _patched=0
-	while IFS= read -r -d '' _bundle; do
-		sed -i -e '
-			s#const listCache = .*new Map();#const listCache = (globalThis.__WB_LIST_CACHE__ ??= new Map());#
-			s#const key = serializeListArgs(args);#const _argsKey = serializeListArgs(args); const key = _argsKey === void 0 ? void 0 : channel + "|" + _argsKey;#
-			s#DEFAULT_LIST_THROTTLE_MS = 300;#DEFAULT_LIST_THROTTLE_MS = 3000;#
-		' "${_bundle}"
-		grep -qF '__WB_LIST_CACHE__' "${_bundle}" || return 1
-		_patched=$(( _patched + 1 ))
-	done < <(grep -rlZF --include='*.js' 'DEFAULT_LIST_THROTTLE_MS' \
-		"${srcdir}/app.asar.unpacked/renderer/assets" || true)
-	(( _patched > 0 )) || { echo "list cache patch: no target bundle found"; return 1; }
-	rm -f "${_appdir}/resources/app.asar"
-	rm -rf "${_refdir}"
+	sed -i "s/\/opt\/${_pkgname}\///g" "${srcdir}/usr/share/applications/${pkgname%-bin}.desktop"
+	_delete_other_arch_files
 }
 package() {
 	install -Dm755 "${srcdir}/${pkgname%-bin}.sh" "${pkgdir}/usr/bin/${pkgname%-bin}"
 	install -Dm644 "${srcdir}/${pkgname%-bin}.js" -t "${pkgdir}/usr/lib/${pkgname%-bin}"
-	find "$(_get_app_dir)/resources" -mindepth 1 -maxdepth 1 \
-		! -name 'app.asar' ! -name 'app.asar.unpacked' ! -name 'elevate.exe' \
-		-exec cp -a -t "${pkgdir}/usr/lib/${pkgname%-bin}" {} +
-	cp -a "${srcdir}/app.asar.unpacked" "${pkgdir}/usr/lib/${pkgname%-bin}"
+	cp -a "$(_get_app_dir)/resources/." "${pkgdir}/usr/lib/${pkgname%-bin}/"
+	rm -rf "${pkgdir}/usr/lib/${pkgname%-bin}/runtime/node"
+	ln -s /usr "${pkgdir}/usr/lib/${pkgname%-bin}/runtime/node"
+	strip --strip-debug "${pkgdir}/usr/lib/${pkgname%-bin}/runtime/python/lib/libpython3.13.so.1.0"
+	ln -s app.asar.unpacked/cli "${pkgdir}/usr/lib/${pkgname%-bin}/cli"
 	_install_icons
-	install -Dm644 "${srcdir}/opt/apps/${_debname}/entries/applications/${_pkgname}.desktop" "${pkgdir}/usr/share/applications/${pkgname%-bin}.desktop"
+	install -Dm644 "${srcdir}/usr/share/applications/${pkgname%-bin}.desktop" -t "${pkgdir}/usr/share/applications"
 }
