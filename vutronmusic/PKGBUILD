@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=vutronmusic
 _pkgname=VutronMusic
-pkgver=4.1.0
+pkgver=4.2.0
 _electronversion=43
 _nodeversion=24
 pkgrel=1
@@ -19,15 +19,16 @@ makedepends=(
 	'yarn'
 	'git'
 	'jq'
+	'imagemagick'
 )
 source=(
 	"${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
 	"${pkgname}.js"
 	"${pkgname}.sh"
 )
-sha256sums=('5fc7414fd935868a156b2ef18c44b09440c574137aa4c9a8e134832cd9bb37e3'
-			'03d27412abc18434c4b7935b8cb69bcbd70c96ec7c118cf2a521369c0e083a86'
-			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums=('6aa0dd4a8efb3e75078259e899f94b66060876cd1b90c708b6bf1b2261d7338b'
+            '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
+            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
 	local _d _f _t _bt= _best= _bs=0
 	while IFS= read -r _d; do
