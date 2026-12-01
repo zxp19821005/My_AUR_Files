@@ -1,0 +1,23 @@
+pkgbase = copicseal-git
+	pkgdesc = An EXIF-based photo watermarking tool for adding camera settings like shutter speed and ISO. 一款基于 EXIF 的图片边框水印工具。
+	pkgver = 0.4.3.r0.gac70955
+	pkgrel = 1
+	url = https://github.com/copicseal/copicseal
+	arch = any
+	license = Apache-2.0
+	makedepends = pnpm
+	makedepends = nvm
+	makedepends = git
+	makedepends = jq
+	makedepends = gendesk
+	depends = gtk3
+	depends = gdk-pixbuf2
+	depends = webkit2gtk-4.1
+	depends = libayatana-indicator
+	depends = libappindicator
+	provides = copicseal=0.4.3
+	conflicts = copicseal
+	source = copicseal.git::git+https://github.com/copicseal/copicseal.git
+	sha256sums = SKIP
+
+pkgname = copicseal-git
