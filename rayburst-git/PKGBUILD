@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=rayburst-git
 _pkgname=Rayburst
-pkgver=4.1.3_beta.2.r0.g0ae47d1
+pkgver=4.1.4_beta.1.r0.g4becf4b
 _nodeversion=24
 pkgrel=1
 pkgdesc="Redefining the open-source download manager."
@@ -100,6 +100,16 @@ _set_rust_build_env() {
 	export CARGO_PROFILE_RELEASE_STRIP=symbols
 	mkdir -p "${HOME}" "${CARGO_HOME}"
 }
+_generate_icons() {
+	local _src="$(_get_project_dir)/src-tauri/icons/128x128@2x.png" _s _max _last=0 _sizes=()
+	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1
+	for (( _s=16; _s<=_max; _s*=2 )); do
+		_sizes+=("$_s"); _last=$_s; (( _s<=64 && _s*3/2<=_max )) && { _sizes+=("$((_s*3/2))"); _last=$((_s*3/2)); }
+	done
+	for _s in "${_sizes[@]}"; do
+		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"; magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}^" -gravity center -extent "${_s}x${_s}" -strip -define png:compression-level=9 "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname%-git}.png"
+	done
+}
 prepare() {
 	cd "$(_get_project_dir)"
 	_ensure_local_nvm
@@ -113,7 +123,6 @@ prepare() {
 		s/{{icon}}/${pkgname%-git}/g
 		s/{{name}}/${_pkgname}/g
 	" "src-tauri/linux/${pkgname%-git}.desktop.hbs"
-	cp src-tauri/icons/128x128@2x.png src-tauri/icons/256x256.png
 	rustup update stable
 	rustup default stable
 	export NODE_ENV=development
@@ -133,10 +142,6 @@ package() {
 	ln -s "/usr/lib/${_pkgname}/bin/${pkgname%-git}" "${pkgdir}/usr/bin/${pkgname%-git}"
 	cp -a "$(_get_app_dir)/data" "${pkgdir}/usr/lib/${_pkgname}"
 	install -Dm644 "$(_get_project_dir)/src-tauri/linux/${pkgname%-git}.desktop.hbs" "${pkgdir}/usr/share/applications/${pkgname%-git}.desktop"
-	_icon_sizes=(32x32 64x64 128x128 256x256)
-	for _icons in "${_icon_sizes[@]}";do
-		install -Dm644 "$(_get_project_dir)/src-tauri/icons/${_icons}.png" \
-			-t "${pkgdir}/usr/share/icons/hicolor/${_icons}/apps"
-	done
+	_generate_icons
 	install -Dm644 "$(_get_project_dir)/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }
