@@ -3,7 +3,7 @@
 pkgname=pdf4qt
 pkgver=1.7.1.0
 _clipper2ver=2.0.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Open source PDF editor"
 arch=('x86_64')
 url="https://jakubmelka.github.io/"
@@ -39,7 +39,7 @@ source=(
 	"clipper2-${_clipper2ver}.tar.gz::https://github.com/AngusJohnson/Clipper2/archive/refs/tags/Clipper2_${_clipper2ver}.tar.gz"
 )
 sha256sums=('382ce0bcae556775f4421ff83797a99fbfe15244360184f796739034bee9c5d0'
-			'2a3693aceab4aed3e39b743e038d87701acc53cf05ed7b2013aab3e0aec5287e')
+            '2a3693aceab4aed3e39b743e038d87701acc53cf05ed7b2013aab3e0aec5287e')
 _get_project_dir() {
 	local d
 	while IFS= read -r d; do
@@ -48,8 +48,12 @@ _get_project_dir() {
 }
 _set_c_build_env() {
 	export HOME="${srcdir}/.home"
-	mkdir -p "${HOME}"
 	export CCACHE_DIR="${HOME}/.ccache"
+	export XDG_CACHE_HOME="${HOME}/.cache"
+	export XDG_CONFIG_HOME="${HOME}/.config"
+	export XDG_DATA_HOME="${HOME}/.local/share"
+	export XDG_STATE_HOME="${HOME}/.local/state"
+	mkdir -p "${XDG_CACHE_HOME}" "${XDG_CONFIG_HOME}" "${XDG_DATA_HOME}" "${XDG_STATE_HOME}" "${CCACHE_DIR}"
 }
 prepare() {
 	cd "$(_get_project_dir)"
@@ -59,6 +63,10 @@ prepare() {
 		"$(_get_project_dir)/Pdf4QtEditorPlugins/CMakeLists.txt"
 	sed -i "24i\message(PDF4QT_PLUGINS_DIR=\${PDF4QT_PLUGINS_DIR})" "$(_get_project_dir)/Pdf4QtEditorPlugins/CMakeLists.txt"
 	sed -i 's|\./%1|/usr/bin/%1|g' "$(_get_project_dir)/Pdf4QtLaunchPad/launchapplication.cpp"
+	# Qt6: QMimeDatabase only forward-declares QFileInfo; include it explicitly.
+	grep -q '^#include <QFileInfo>' "$(_get_project_dir)/Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" || \
+		sed -i '/#include <QFileIconProvider>/a #include <QFileInfo>' \
+			"$(_get_project_dir)/Pdf4QtLibWidgets/sources/pdfitemmodels.cpp"
 	# OpenSSL 4.x: several getters now return const pointers; adapt the callers.
 	# pdfcertificatemanager.cpp
 	sed -i 's|X509_NAME\* name = X509_get_subject_name(certificate.get());|X509_NAME* name = const_cast<X509_NAME*>(X509_get_subject_name(certificate.get()));|' \
@@ -94,20 +102,20 @@ prepare() {
 	# library from upstream source into a private prefix instead.
 	cmake -S "${srcdir}/Clipper2-Clipper2_${_clipper2ver}/CPP" \
 		-B "${srcdir}/clipper2-build" \
-		-DCMAKE_BUILD_TYPE='Release' \
+		-DCMAKE_BUILD_TYPE:STRING='None' \
 		-DCMAKE_INSTALL_PREFIX="${srcdir}/clipper2-prefix" \
 		-DCLIPPER2_USINGZ=OFF \
 		-DCLIPPER2_TESTS=OFF \
 		-DCLIPPER2_EXAMPLES=OFF \
 		-DCLIPPER2_UTILS=OFF \
-		-Wno-dev
+		-Wno-author
 	cmake --build "${srcdir}/clipper2-build"
 	cmake --install "${srcdir}/clipper2-build"
 	cmake -B "$(_get_project_dir)/build" \
 		-S "$(_get_project_dir)" \
-		-DCMAKE_BUILD_TYPE='Release' \
+		-DCMAKE_BUILD_TYPE:STRING='None' \
 		-DCMAKE_INSTALL_PREFIX='/' \
-		-Wno-dev \
+		-Wno-author \
 		-DCMAKE_MODULE_PATH="${srcdir}" \
 		-DPDF4QT_INSTALL_DEPENDENCIES=0 \
 		-DClipper2_DIR="${srcdir}/clipper2-prefix/lib/cmake/clipper2" \
