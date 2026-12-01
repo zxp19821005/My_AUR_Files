@@ -1,0 +1,23 @@
+pkgbase = hexhoot-bin
+	pkgdesc = An Opensource Peer-to-peer communication platform with Zero-Knowledge-Proof based authentication.
+	pkgver = 2.0.0
+	pkgrel = 1
+	url = https://hexhoot.com
+	arch = aarch64
+	arch = x86_64
+	license = AGPL-3.0-only
+	depends = electron45
+	provides = hexhoot=2.0.0
+	conflicts = hexhoot
+	options = !strip
+	options = !emptydirs
+	source = hexhoot.js
+	source = hexhoot.sh
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = hexhoot-2.0.0-aarch64.deb::https://github.com/zenineasa/HexHoot/releases/download/v2.0.0/hexhoot_2.0.0-1_arm64.deb
+	sha256sums_aarch64 = 2da9e10eca2069f1eb526b599c67bef6df0c0558b3c4d787c851ca2f716ce94e
+	source_x86_64 = hexhoot-2.0.0-x86_64.deb::https://github.com/zenineasa/HexHoot/releases/download/v2.0.0/hexhoot_2.0.0-1_amd64.deb
+	sha256sums_x86_64 = 669e8bc2c9e890d7056b6b8625b7a1b53ad0bd1d78689c3215f2ca3ce42f7a19
+
+pkgname = hexhoot-bin
