@@ -91,6 +91,7 @@
 |**apifox**|[apifox-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/apifox-bin)|[apifox-bin](https://aur.archlinux.org/packages/apifox-bin)||
 |**apk-editor-studio**|[apk-editor-studio-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/apk-editor-studio-bin)|[apk-editor-studio-bin](https://aur.archlinux.org/packages/apk-editor-studio-bin)||
 |**apk-installer**|[apk-installer](https://github.com/zxp19821005/My_AUR_Files/tree/main/apk-installer)|[apk-installer](https://aur.archlinux.org/packages/apk-installer)||
+|**appbox**|[appbox-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/appbox-bin)|[appbox-bin](https://aur.archlinux.org/packages/appbox-bin)||
 |**appimagepool**|[appimagepool-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/appimagepool-bin)|[appimagepool-bin](https://aur.archlinux.org/packages/appimagepool-bin)||
 |**apple-music**|[apple-music-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/apple-music-bin)|[apple-music-bin](https://aur.archlinux.org/packages/apple-music-bin)||
 |**apprhyme**|[apprhyme-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/apprhyme-bin)|[apprhyme-bin](https://aur.archlinux.org/packages/apprhyme-bin)||
