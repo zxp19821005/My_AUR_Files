@@ -1,0 +1,17 @@
+pkgbase = werckmeister-bin
+	pkgdesc = An open source Sheet Music MIDI Compiler.
+	pkgver = 1.4.7
+	pkgrel = 1
+	url = http://werckme.github.io
+	arch = x86_64
+	license = GPL-3.0-only
+	depends = alsa-lib
+	depends = libgcc
+	depends = libstdc++
+	provides = werckmeister=1.4.7
+	conflicts = werckmeister
+	options = !strip
+	source = werckmeister-1.4.7.sh::https://github.com/werckme/werckmeister/releases/download/v1.4.7/werckmeister-1.4.7-Linux.sh
+	sha256sums = e66a6f293d31abe83c9483b0a100fc4c974596d9c9cebdc3348e18898efcf5b4
+
+pkgname = werckmeister-bin
