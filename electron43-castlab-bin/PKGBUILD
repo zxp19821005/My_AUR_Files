@@ -1,6 +1,6 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=electron43-castlab-bin
-pkgver=43.8.6+wvcus
+pkgver=43.8.13+wvcus
 pkgrel=1
 pkgdesc="Electron for Content Security (ECS) is a fork of Electron created by castLabs to facilitate the use of Google's Widevine Content Decryption Module (CDM) for DRM-enabled playback within Electron"
 arch=('x86_64')
@@ -21,13 +21,16 @@ optdepends=(
 	'trash-cli: file deletion support (trash-put)'
 	"xdg-utils: open URLs with desktop's default (xdg-email, xdg-open)"
 )
-options=('!strip')
+options=(
+	'!strip'
+	'!debug'
+)
 noextract=("${pkgname%-bin}-${pkgver}.zip")
 source=(
 	"${pkgname%-bin}-${pkgver}.zip::${url}/releases/download/v${pkgver}/electron-v${pkgver}-linux-x64.zip"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('0611409c669c5f8289f6151187e7054de17c8746b40db483218dfe8fdcc9ee6f'
+sha256sums=('5484a63ae9cb139be1668e95a3784eb878ed5f9237f8b9d2d211554d1ba3cd10'
 			'cea9f99f6d0a9a8bab239ffd2192dca3adf4f769b3123a2f366983c82d572ac9')
 prepare() {
 	sed -i "s/@ELECTRON@/${pkgname%-bin}/g" "${srcdir}/${pkgname%-bin}.sh"
