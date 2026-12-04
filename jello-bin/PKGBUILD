@@ -2,7 +2,7 @@
 # Contributor: Luis Martinez <luis at martinez at disroot dot org>
 # Contributor: Caltlgin Stsodaat <contact@fossdaily.xyz>
 pkgname=jello-bin
-pkgver=1.6.1
+pkgver=2.0.0
 pkgrel=1
 pkgdesc="CLI tool to filter JSON and JSON Lines data with Python syntax. (Similar to jq)"
 arch=(
@@ -13,7 +13,10 @@ url='https://github.com/kellyjonbrazil/jello'
 license=('MIT')
 provides=("${pkgname%-bin}=${pkgver}")
 conflicts=("${pkgname%-bin}")
-depends=('glibc')
+depends=(
+	'glibc'
+	'python>=3.11'
+)
 source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/kellyjonbrazil/jello/v${pkgver}/LICENSE")
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${url}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}-1_arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${url}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}-1_amd64.deb")
