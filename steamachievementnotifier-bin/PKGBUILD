@@ -1,10 +1,10 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=steamachievementnotifier-bin
 _pkgname="Steam Achievement Notifier"
-_mainver=1.9
-_subver=48
+_mainver=2.0
+_subver=1
 pkgver="${_mainver}.${_subver}"
-_electronversion=44
+_electronversion=45
 pkgrel=1
 pkgdesc="Shows fully customisable notifications when you unlock any achievement on Steam!"
 arch=('x86_64')
@@ -14,16 +14,16 @@ provides=("${pkgname%-bin}=${pkgver}")
 conflicts=("${pkgname%-bin}")
 depends=(
 	"electron${_electronversion}"
-	'steam'
+	#'steam'
 )
 source=(
 	"${pkgname%-bin}-${pkgver}-x86_64.AppImage::${url}/releases/download/${pkgver}/${_pkgname// /}_V${pkgver}.AppImage"
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('c2d019c12dcc3c55a9128980b9e4285bf92f7221497fb89569b8d777e3b4534f'
-			'562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627'
-			'0f4675ddc96a032accf82723c7b6b66007bafd18aa8d919b61e983a68fd25328')
+sha256sums=('be1f63008c4072f14ab8504059eeca3ad946de92f6cf116baf5931152f48711f'
+			'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
+			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
