@@ -2,7 +2,7 @@
 pkgname=workbuddy-bin
 _pkgname=WorkBuddy
 _debname="cn.${pkgname%-bin}.otohime"
-pkgver=5.11.6.44396970_0f347fd9
+pkgver=5.11.8.45417984_2cb2a2cb
 _electronversion=37
 pkgrel=100
 pkgdesc="Work Smart,Not Hard"
@@ -45,9 +45,9 @@ source=(
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_dlurl}/linux-arm64-deb/WorkBuddy-linux-arm64-deb-${pkgver//_/-}.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_dlurl}/linux-x64-deb/WorkBuddy-linux-x64-deb-${pkgver//_/-}.deb")
 sha256sums=('9b44db11442dfcc296f91b4ff7f13448ae9d4f26da369f1a3f3b051c623cf90c'
-			'2017f2aebe86545afddf7de3d7c7027fc19c91ccf2f6ad76c5f5ced6b740bad1')
-sha256sums_aarch64=('d0785c00574c11914b9102936239d4cd29d5faaed8ec480f78cf33c1d0f2e9fd')
-sha256sums_x86_64=('2eefe5e1e777bc8412b8bfe60b9acb4ccba20595a8a4eedaf120119e3a156de8')
+            '2017f2aebe86545afddf7de3d7c7027fc19c91ccf2f6ad76c5f5ced6b740bad1')
+sha256sums_aarch64=('1981b6665fcc1d1a356c438c54236c1d0e4559b40f5430da48da166e74113e3a')
+sha256sums_x86_64=('916d1a8e08f33b0b6376d6fe99d30fe3e15ba680a03f7ebe50237ee8d7576a22')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
