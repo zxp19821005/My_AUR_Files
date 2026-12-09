@@ -1,0 +1,26 @@
+pkgbase = converse
+	pkgdesc = Desktop app to chat and create tasks with various LLMs.
+	pkgver = 0.2.4
+	pkgrel = 1
+	url = https://louisdecharson.github.io/converse/
+	arch = any
+	license = MIT
+	makedepends = npm
+	makedepends = nvm
+	makedepends = git
+	makedepends = jq
+	makedepends = yarn
+	makedepends = git
+	makedepends = libicns
+	makedepends = imagemagick
+	depends = electron33
+	depends = python
+	depends = nodejs
+	source = converse-0.2.4.tar.gz::https://github.com/louisdecharson/converse/archive/refs/tags/v0.2.4.tar.gz
+	source = converse.js
+	source = converse.sh
+	sha256sums = 37167f95bd96d36a50b0bd8505bebceb0a1de5b11077f85bb3b83632356eab8b
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+
+pkgname = converse
