@@ -1,0 +1,31 @@
+pkgbase = winghexexplorer-bin
+	pkgdesc = A free, powerful, cross-platform hex editor.一个自由强大跨平台的十六进制编辑器
+	pkgver = 3.0.0
+	pkgrel = 1
+	url = https://wing-summer.github.io/WingHexExplorer2Wiki
+	arch = aarch64
+	arch = x86_64
+	license = AGPL-3.0-only
+	depends = libglvnd
+	depends = hicolor-icon-theme
+	depends = xcb-util-cursor
+	depends = libcups
+	depends = freetype2
+	depends = libxkbcommon
+	depends = xcb-util-keysyms
+	depends = xcb-util-wm
+	depends = libxkbcommon-x11
+	depends = dbus
+	depends = fontconfig
+	provides = winghexexplorer=3.0.0
+	conflicts = winghexexplorer
+	options = !strip
+	options = !emptydirs
+	source = winghexexplorer.sh
+	sha256sums = 67f2eae12b0a660635af4e47cf9c6752c5f1411f2811f1db9a2584b2644e8450
+	source_aarch64 = winghexexplorer-3.0.0-aarch64.deb::https://github.com/Wing-summer/WingHexExplorer2/releases/download/v3.0.0/WingHexExplorer2-3.0.0-linux-arm64.deb
+	sha256sums_aarch64 = 5f79a6d4732d4a9cc86402d04c63942f6d165c6be74e829a34f8f0c197338a5f
+	source_x86_64 = winghexexplorer-3.0.0-x86_64.deb::https://github.com/Wing-summer/WingHexExplorer2/releases/download/v3.0.0/WingHexExplorer2-3.0.0-linux-x86_64.deb
+	sha256sums_x86_64 = 6a2ec0a5f1ff2f3d21698883a897fca4d7de06bcb1ec0f3cffd1c08f378cf52a
+
+pkgname = winghexexplorer-bin
