@@ -20,7 +20,7 @@ conflicts=(
 replaces=(
 	"${_debname}"
 )
-license=('LicenseRef-custom')
+license=("LicenseRef-${pkgname%-bin}")
 depends=(
 	'glu'
 	'libxcrypt-compat'
@@ -54,23 +54,20 @@ source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::https://www.dingtalk.com/w
 source=("${pkgname%-bin}.sh")
 sha256sums=('d7cefa745d8c6df6ba9018efd0168fcc6a5ca07ca85663e1028b7abd98958486')
 sha256sums_x86_64=('b63b8b47d1336d83d30095e2ddd9fde5108bd9c603513a84745601ca832aaf9d')
-makedepends+=('imagemagick')
 pkgver() {
 	cat "${srcdir}/.pkgver" 2>/dev/null || echo "${pkgver}"
 }
+makedepends+=('imagemagick')
 _generate_icons() {
-	local _src _dir _max _size
 	_src="${srcdir}/opt/apps/${_debname}/files/logo.ico"
 	_dir="${pkgdir}/usr/share/icons/hicolor"
-	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
-	for _size in 16 24 32 48 64 96 128 256 512 1024; do
+	_max=$(magick identify -format '%w' "${_src}[0]") || return 1
+	for _size in 16 22 24 32 48 64 96 128 192 256; do
 		(( _size <= _max )) || continue
 		install -d "${_dir}/${_size}x${_size}/apps"
-		magick "$_src" -background none -filter Lanczos \
-			-resize "${_size}x${_size}^" -gravity center \
-			-extent "${_size}x${_size}" -strip \
-			-define png:compression-level=9 \
-			"${_dir}/${_size}x${_size}/apps/${pkgname%-bin}.png"
+		magick "${_src}[0]" -background none -filter Lanczos -resize "${_size}x${_size}^" \
+			-gravity center -extent "${_size}x${_size}" -strip \
+			-define png:compression-level=9 "${_dir}/${_size}x${_size}/apps/${pkgname%-bin}.png"
 	done
 }
 prepare() {
@@ -81,10 +78,10 @@ prepare() {
 	bsdtar -xf "${srcdir}/data."*
 	cat "${srcdir}/opt/apps/${_debname}/info" | jq -r '.version' > "${srcdir}/.pkgver"
 	sed -i -e "
-		s/\/opt\/apps\/${_debname}\/files\/Elevator.sh/${pkgname%-bin}/g
-		s/\/opt\/apps\/${_debname}\/files\/logo.ico/${pkgname%-bin}/g
-		s/Comment=/Comment=${pkgdesc}/g
-		s/Chat/Network/g
+		s/^Exec=.*/Exec=${pkgname%-bin} %u/g
+		s/^Icon=.*/Icon=${pkgname%-bin}/g
+		s/^Comment=.*/Comment=${pkgdesc}/g
+		s/^Categories=.*/Categories=Chat;Network;/g
 	" "${srcdir}/opt/apps/${_debname}/entries/applications/${_debname}.desktop"
 	rm -rf "${srcdir}/opt/apps/${_debname}/files/"*-Release*/libgtk-x11-2.0.so.*
 	rm -rf "${srcdir}/opt/apps/${_debname}/files/"*-Release*/{libm.so.6,Resources/{i18n/tool/*.exe,qss/mac,web_content/NativeWebContent_*.zip},libstdc*}
