@@ -1505,6 +1505,7 @@
 |**tommy**|[tommy-git](https://github.com/zxp19821005/My_AUR_Files/tree/main/tommy-git)|[tommy-git](https://aur.archlinux.org/packages/tommy-git)||
 |**topzl**|[topzl-git](https://github.com/zxp19821005/My_AUR_Files/tree/main/topzl-git)|[topzl-git](https://aur.archlinux.org/packages/topzl-git)||
 |**torepe**|[torepe-git](https://github.com/zxp19821005/My_AUR_Files/tree/main/torepe-git)|[torepe-git](https://aur.archlinux.org/packages/torepe-git)||
+|**torrentplayer**|[torrentplayer-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/torrentplayer-bin)|[torrentplayer-bin](https://aur.archlinux.org/packages/torrentplayer-bin)||
 |**trae**|[trae-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/trae-bin)|自用版||
 |**trae-cn**|[trae-cn-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/trae-cn-bin)|自用版||
 |**transformerlab**|[transformerlab-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/transformerlab-bin)|[transformerlab-bin](https://aur.archlinux.org/packages/transformerlab-bin)||
