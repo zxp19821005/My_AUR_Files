@@ -1,0 +1,18 @@
+pkgbase = jd-tool-bin
+	pkgdesc = JSON diff and patch.(Prebuilt version)
+	pkgver = 2.5.1
+	pkgrel = 1
+	url = https://github.com/josephburnett/jd
+	arch = aarch64
+	arch = x86_64
+	license = MIT
+	provides = jd-tool=2.5.1
+	conflicts = jd-tool
+	source = LICENSE-2.5.1::https://raw.githubusercontent.com/josephburnett/jd/v2.5.1/LICENSE
+	sha256sums = 7db445fe94ae6fb0c5ab69a6b47ec38a0e4b6d5a38f9d1493c0d8cb7c8ad2516
+	source_aarch64 = jd-tool-bin-2.5.1-aarch64::https://github.com/josephburnett/jd/releases/download/v2.5.1/jd-arm64-linux
+	sha256sums_aarch64 = a9c7323a67f4a2f16f5ee8f0d88c6eba948595a6bf22eb8594ff0f5627fca9f5
+	source_x86_64 = jd-tool-bin-2.5.1-x86_64::https://github.com/josephburnett/jd/releases/download/v2.5.1/jd-amd64-linux
+	sha256sums_x86_64 = 9e249675f3ee9e2f04dc8ca3d82418ad8d0f2af3994139c6f482b6c9365fbb04
+
+pkgname = jd-tool-bin
