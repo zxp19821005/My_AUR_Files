@@ -1,0 +1,23 @@
+pkgbase = panfu-desktop-bin
+	pkgdesc = The desktop application for Panfu with integrated Flash Player.
+	pkgver = 1.6.2
+	pkgrel = 1
+	url = https://www.panfu.us/download
+	arch = i686
+	arch = x86_64
+	license = MIT
+	depends = electron11-bin
+	provides = panfu-desktop=1.6.2
+	conflicts = panfu-desktop
+	source = LICENSE-1.6.2::https://raw.githubusercontent.com/teampanfu/panfu-desktop/v1.6.2/LICENSE
+	source = panfu-desktop.js
+	source = panfu-desktop.sh
+	sha256sums = d8edeccdfc7bf7a2cca3bab4a25bdd2a4200a48f340261facec3e67f7d063616
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_i686 = panfu-desktop-1.6.2-i686.deb::https://github.com/teampanfu/panfu-desktop/releases/download/v1.6.2/panfu-desktop_1.6.2_i386.deb
+	sha256sums_i686 = ccd5e12224dcdecc5aa231ba63936de84199978d203397887a579f44a4911fa1
+	source_x86_64 = panfu-desktop-1.6.2-x86_64.deb::https://github.com/teampanfu/panfu-desktop/releases/download/v1.6.2/panfu-desktop_1.6.2_amd64.deb
+	sha256sums_x86_64 = 945411a6310a0c4b8e49846e3e67ddfd6c2f50279abe4225a74fa3f433990b64
+
+pkgname = panfu-desktop-bin
