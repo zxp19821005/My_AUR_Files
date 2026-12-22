@@ -5,7 +5,7 @@ _pkgname='Zulip Desktop'
 pkgver=5.14.3.r0.g4a5471e
 _electronversion=45
 _nodeversion=24
-pkgrel=1
+pkgrel=2
 pkgdesc='Real-time team chat based on the email threading model.'
 arch=('any')
 url="https://zulip.com/apps"
@@ -22,6 +22,7 @@ makedepends=(
 	'nvm'
 	'gendesk'
 	'jq'
+	'imagemagick'
 )
 source=(
 	"${pkgname%-git}.git::git+${_ghurl}.git"
@@ -133,7 +134,7 @@ prepare() {
 	sed -i -e "
 		s/@electronversion@/${_electronversion}/g
 		s/@appname@/${pkgname%-git}/g
-	" "${srcdir}/${pkgname%-git}.js"
+	" "${srcdir}/${pkgname%-git}.sh" "${srcdir}/${pkgname%-git}.js"
 	gendesk -q -f -n \
 		--pkgname="${pkgname%-git}" \
 		--pkgdesc="${pkgdesc}" \

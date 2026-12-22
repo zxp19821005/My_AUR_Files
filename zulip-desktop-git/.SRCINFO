@@ -1,7 +1,7 @@
 pkgbase = zulip-desktop-git
 	pkgdesc = Real-time team chat based on the email threading model.
 	pkgver = 5.14.3.r0.g4a5471e
-	pkgrel = 1
+	pkgrel = 2
 	url = https://zulip.com/apps
 	arch = any
 	license = Apache-2.0
@@ -10,6 +10,7 @@ pkgbase = zulip-desktop-git
 	makedepends = nvm
 	makedepends = gendesk
 	makedepends = jq
+	makedepends = imagemagick
 	depends = electron45
 	provides = zulip-desktop=5.14.3
 	conflicts = zulip-desktop
