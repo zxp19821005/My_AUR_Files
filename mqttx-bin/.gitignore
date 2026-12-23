@@ -1,0 +1,5 @@
+*.snap
+/pkg
+/src
+squashfs-root
+*.zst
