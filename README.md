@@ -900,6 +900,7 @@
 |**meteor-todo-desktop**|[meteor-todo-desktop](https://github.com/zxp19821005/My_AUR_Files/tree/main/meteor-todo-desktop) <br> [meteor-todo-desktop-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/meteor-todo-desktop-bin)|[meteor-todo-desktop](https://aur.archlinux.org/packages/meteor-todo-desktop) <br> [meteor-todo-desktop-bin](https://aur.archlinux.org/packages/meteor-todo-desktop-bin)||
 |**mic-mutebar**|[mic-mutebar-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mic-mutebar-bin)|[mic-mutebar-bin](https://aur.archlinux.org/packages/mic-mutebar-bin)||
 |**midi2.0-workbench**|[midi2.0-workbench-git](https://github.com/zxp19821005/My_AUR_Files/tree/main/midi2.0-workbench-git)|[midi2.0-workbench-git](https://aur.archlinux.org/packages/midi2.0-workbench-git)||
+|**mihomehub**|[mihomehub](https://github.com/zxp19821005/My_AUR_Files/tree/main/mihomehub)|[mihomehub](https://aur.archlinux.org/packages/mihomehub)||
 |**min-browser**|[min-browser-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/min-browser-bin)|[min-browser-bin](https://aur.archlinux.org/packages/min-browser-bin)||
 |**minedigger**|[minedigger-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/minedigger-bin)|[minedigger-bin](https://aur.archlinux.org/packages/minedigger-bin)||
 |**mineradio-tauri**|[mineradio-tauri-git](https://github.com/zxp19821005/My_AUR_Files/tree/main/mineradio-tauri-git)|[mineradio-tauri-git](https://aur.archlinux.org/packages/mineradio-tauri-git)||
