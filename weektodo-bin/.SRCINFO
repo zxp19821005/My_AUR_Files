@@ -1,0 +1,18 @@
+pkgbase = weektodo-bin
+	pkgdesc = A Free and Open Source Weekly Planner. Stop prioritizing what's on your schedule and start scheduling your priorities.
+	pkgver = 3.0.0
+	pkgrel = 1
+	url = https://weektodo.me/
+	arch = aarch64
+	arch = x86_64
+	license = GPL-3.0-only
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	provides = weektodo=3.0.0
+	conflicts = weektodo
+	source_aarch64 = weektodo-3.0.0-aarch64.deb::https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo_3.0.0_arm64.deb
+	sha256sums_aarch64 = 528e539ce47026836ecf60fab1e6a201349906c2b6a25f85ea89bc54ace9e8f4
+	source_x86_64 = weektodo-3.0.0-x86_64.deb::https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo_3.0.0_amd64.deb
+	sha256sums_x86_64 = 58114733863a74b4c845027e8cef47e7e9917e65b5e9da52c2ddca914eedc0d5
+
+pkgname = weektodo-bin
