@@ -1,0 +1,75 @@
+# Maintainer: Taxin <186607085+taxin404 at users dot noreply dot github dot com>
+pkgname=rscode-bin
+_pkgname=RSCode
+_debname="com.rokartur.${pkgname%-bin}"
+pkgver=1.151.0.6
+pkgrel=1
+pkgdesc="Visual Studio Code rebuilt as a native Rust app on GPUI."
+arch=(
+	'aarch64'
+	'x86_64'
+)
+url="https://github.com/rokartur/rscode"
+license=('Apache-2.0')
+conflicts=("${pkgname%-bin}")
+provides=("${pkgname%-bin}=${pkgver}")
+depends=(
+	'glibc'
+	'gcc-libs'
+	'glib2'
+	'gtk3'
+	'webkit2gtk-4.1'
+	'cairo'
+	'libssl.so=3-64'
+	'libcrypto.so=3-64'
+	'libxkbcommon'
+	'libxkbcommon-x11'
+	'libxcb'
+	'bun'
+	'sqlite'
+	'python'
+	'python-fonttools'
+)
+optdepends=(
+	'xdg-utils: open links in the default browser'
+)
+options=(
+	'!strip'
+	'!debug'
+	'!emptydirs'
+)
+source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.pacman::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-arm64.pacman")
+source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.pacman::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-x64.pacman")
+sha256sums_aarch64=('a1ce5445f2cf1a84a1cc32054485dda2898924bef56e86fe6026aac080e1b0b2')
+sha256sums_x86_64=('61a787909c1fac89526d7d68d40872868ddef26b033fa19a431d3a4d9628012d')
+makedepends+=('imagemagick')
+_generate_icons() {
+	_src="${srcdir}/usr/share/pixmaps/${pkgname%-bin}.png"
+	_dir="${pkgdir}/usr/share/icons/hicolor"
+	_max=$(magick identify -format '%w' "${_src}[0]") || return 1
+	[[ "${_src}" == *.svg ]] && install -Dm644 "${_src}" "${_dir}/scalable/apps/${pkgname%-bin}.svg"
+	for _size in 16 22 24 32 48 64 96 128 192 256 512 1024; do
+		(( _size <= _max )) || continue
+		install -d "${_dir}/${_size}x${_size}/apps"
+		magick "${_src}[0]" -background none -filter Lanczos -resize "${_size}x${_size}^" \
+			-gravity center -extent "${_size}x${_size}" -strip \
+			-define png:compression-level=9 "${_dir}/${_size}x${_size}/apps/${pkgname%-bin}.png"
+	done
+}
+prepare() {
+	sed -i "s/\/usr\/share\/${pkgname%-bin}\///g" "${srcdir}/usr/share/applications/${_debname}"*.desktop
+	sed -i "s/${_debname}/${pkgname%-bin}/g" "${srcdir}/usr/share/appdata/${_debname}.appdata.xml"
+	ln -sf "/usr/bin/bun" "${srcdir}/usr/share/${pkgname%-bin}/bun"
+}
+package() {
+	install -Dm755 -d "${pkgdir}/usr/lib/${pkgname%-bin}" "${pkgdir}/usr/bin"
+	cp -a "${srcdir}/usr/share/${pkgname%-bin}/." "${pkgdir}/usr/lib/${pkgname%-bin}"
+	ln -sf "/usr/lib/${pkgname%-bin}/bin/${pkgname%-bin}" "${pkgdir}/usr/bin/${pkgname%-bin}"
+	_generate_icons
+	install -Dm644 "${srcdir}/usr/share/applications/${_debname}.desktop" "${pkgdir}/usr/share/applications/${pkgname%-bin}.desktop"
+	install -Dm644 "${srcdir}/usr/share/applications/${_debname}.UrlHandler.desktop" "${pkgdir}/usr/share/applications/${pkgname%-bin}.UrlHandler.desktop"
+	install -Dm644 "${srcdir}/usr/share/appdata/${_debname}.appdata.xml" "${pkgdir}/usr/share/appdata/${pkgname%-bin}.appdata.xml"
+	install -Dm644 "${srcdir}/usr/share/bash-completion/completions/rscode" -t "${pkgdir}/usr/share/bash-completion/completions"
+	install -Dm644 "${srcdir}/usr/share/zsh/site-functions/_${pkgname%-bin}" -t "${pkgdir}/usr/share/zsh/site-functions"
+	install -Dm644 "${srcdir}/usr/share/mime/packages/${pkgname%-bin}-workspace.xml" -t "${pkgdir}/usr/share/mime/packages"
+}
