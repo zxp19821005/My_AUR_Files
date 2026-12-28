@@ -9,7 +9,6 @@ get_display_server() {
 	elif [ "${XDG_SESSION_TYPE}" = "x11" ]; then
 		echo "x11"
 	else
-		# 尝试通过进程检查
 		if pgrep -x Xorg >/dev/null; then
 			echo "x11"
 		elif pgrep -f wayland-server >/dev/null; then
