@@ -935,6 +935,7 @@
 |**moose**|[moose-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/moose-bin)|[moose-bin](https://aur.archlinux.org/packages/moose-bin)||
 |**mootool**|[mootool-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mootool-bin)|[mootool-bin](https://aur.archlinux.org/packages/mootool-bin)||
 |**mootool-next**|[mootool-next-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mootool-next-bin)|[mootool-next-bin](https://aur.archlinux.org/packages/mootool-next-bin)||
+|**mootool-next-tauri**|[mootool-next-tauri-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mootool-next-tauri-bin)|[mootool-next-tauri-bin](https://aur.archlinux.org/packages/mootool-next-tauri-bin)||
 |**moq**|[moq-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/moq-bin)|[moq-bin](https://aur.archlinux.org/packages/moq-bin)||
 |**motrix**|[motrix-git](https://github.com/zxp19821005/My_AUR_Files/tree/main/motrix-git)|[motrix-git](https://aur.archlinux.org/packages/motrix-git)||
 |**mouse-automator**|[mouse-automator-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mouse-automator-bin)|[mouse-automator-bin](https://aur.archlinux.org/packages/mouse-automator-bin)||
@@ -1276,6 +1277,7 @@
 |**rotore**|[rotore-git](https://github.com/zxp19821005/My_AUR_Files/tree/main/rotore-git)|[rotore-git](https://aur.archlinux.org/packages/rotore-git)||
 |**round-drop**|[round-drop-git](https://github.com/zxp19821005/My_AUR_Files/tree/main/round-drop-git)|[round-drop-git](https://aur.archlinux.org/packages/round-drop-git)||
 |**rowel**|[rowel-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/rowel-bin)|[rowel-bin](https://aur.archlinux.org/packages/rowel-bin)||
+|**rscode**|[rscode-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/rscode-bin)|自用版||
 |**rst2gemtext**|[rst2gemtext](https://github.com/zxp19821005/My_AUR_Files/tree/main/rst2gemtext)|[rst2gemtext](https://aur.archlinux.org/packages/rst2gemtext)||
 |**rubick**|[rubick](https://github.com/zxp19821005/My_AUR_Files/tree/main/rubick) <br> [rubick-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/rubick-bin)|[rubick](https://aur.archlinux.org/packages/rubick) <br> [rubick-bin](https://aur.archlinux.org/packages/rubick-bin)||
 |**runjs-electron**|[runjs-electron-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/runjs-electron-bin)|[runjs-electron-bin](https://aur.archlinux.org/packages/runjs-electron-bin)||
