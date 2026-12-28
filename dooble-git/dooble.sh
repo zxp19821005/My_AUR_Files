@@ -2,8 +2,8 @@
 set -o pipefail
 _APPDIR=/usr/lib/@appname@
 _RUNNAME="${_APPDIR}/@runname@"
-export PATH="${_APPDIR}:${PATH}"
-export LD_LIBRARY_PATH="${_APPDIR}/Lib:${LD_LIBRARY_PATH}"
+export PATH="${_APPDIR}${PATH:+:$PATH}"
+export LD_LIBRARY_PATH="${_APPDIR}/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export AA_ENABLEHIGHDPISCALING=1
 export AA_USEHIGHDPIPIXMAPS=1
 if [ ! -z "$(which qt6ct)" ]
