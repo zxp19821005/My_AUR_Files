@@ -619,6 +619,7 @@
 |**git-light**|[git-light-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/git-light-bin)|[git-light-bin](https://aur.archlinux.org/packages/git-light-bin)||
 |**git-town**|[git-town-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/git-town-bin)|[git-town-bin](https://aur.archlinux.org/packages/git-town-bin)||
 |**glimboi**|[glimboi-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/glimboi-bin)|[glimboi-bin](https://aur.archlinux.org/packages/glimboi-bin)||
+|**gmark**|[gmark-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/gmark-bin)|[gmark-bin](https://aur.archlinux.org/packages/gmark-bin)||
 |**go2rtc**|[go2rtc-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/go2rtc-bin)|[go2rtc-bin](https://aur.archlinux.org/packages/go2rtc-bin)||
 |**go-blueprint**|[go-blueprint-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/go-blueprint-bin)|[go-blueprint-bin](https://aur.archlinux.org/packages/go-blueprint-bin)||
 |**godoos**|[godoos-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/godoos-bin)|[godoos-bin](https://aur.archlinux.org/packages/godoos-bin)||
