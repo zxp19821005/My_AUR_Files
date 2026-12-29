@@ -938,6 +938,8 @@
 |**moose**|[moose-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/moose-bin)|[moose-bin](https://aur.archlinux.org/packages/moose-bin)||
 |**mootool**|[mootool-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mootool-bin)|[mootool-bin](https://aur.archlinux.org/packages/mootool-bin)||
 |**mootool-next**|[mootool-next-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mootool-next-bin)|[mootool-next-bin](https://aur.archlinux.org/packages/mootool-next-bin)||
+|**mootool-next-cpui**|[mootool-next-cpui-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mootool-next-cpui-bin)|[mootool-next-cpui-bin](https://aur.archlinux.org/packages/mootool-next-cpui-bin)||
+|**mootool-next-flutter**|[mootool-next-flutter-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mootool-next-flutter-bin)|[mootool-next-flutter-bin](https://aur.archlinux.org/packages/mootool-next-flutter-bin)||
 |**mootool-next-tauri**|[mootool-next-tauri-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mootool-next-tauri-bin)|[mootool-next-tauri-bin](https://aur.archlinux.org/packages/mootool-next-tauri-bin)||
 |**moq**|[moq-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/moq-bin)|[moq-bin](https://aur.archlinux.org/packages/moq-bin)||
 |**motrix**|[motrix-git](https://github.com/zxp19821005/My_AUR_Files/tree/main/motrix-git)|[motrix-git](https://aur.archlinux.org/packages/motrix-git)||
