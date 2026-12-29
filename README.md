@@ -883,6 +883,7 @@
 |**masscode**|[masscode-git](https://github.com/zxp19821005/My_AUR_Files/tree/main/masscode-git) <br> [masscode-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/masscode-bin)|[masscode-git](https://aur.archlinux.org/packages/masscode-git) <br> [masscode-bin](https://aur.archlinux.org/packages/masscode-bin)||
 |**mater**|[mater-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mater-bin)|[mater-bin](https://aur.archlinux.org/packages/mater-bin)||
 |**mawejs**|[mawejs-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mawejs-bin)|[mawejs-bin](https://aur.archlinux.org/packages/mawejs-bin)||
+|**mdeditor**|[mdeditor](https://github.com/zxp19821005/My_AUR_Files/tree/main/mdeditor)|[mdeditor](https://aur.archlinux.org/packages/mdeditor)||
 |**mdsilo**|[mdsilo-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mdsilo-bin)|[mdsilo-bin](https://aur.archlinux.org/packages/mdsilo-bin)||
 |**md-tauri**|[md-tauri-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/md-tauri-bin)<br>[md-tauri-git](https://github.com/zxp19821005/My_AUR_Files/tree/main/md-tauri-git)|[md-tauri-bin](https://aur.archlinux.org/packages/md-tauri-bin)<br>[md-tauri-git](https://aur.archlinux.org/packages/md-tauri-git)||
 |**mdview**|[mdview-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mdview-bin)|[mdview-bin](https://aur.archlinux.org/packages/mdview-bin)||
@@ -1301,6 +1302,7 @@
 |**screen-area-share**|[screen-area-share-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/screen-area-share-bin)|[screen-area-share-bin](https://aur.archlinux.org/packages/screen-area-share-bin)||
 |**screenr**|[screenr-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/screenr-bin)|[screenr-bin](https://aur.archlinux.org/packages/screenr-bin)||
 |**screen-recorder-app**|[screen-recorder-app](https://github.com/zxp19821005/My_AUR_Files/tree/main/screen-recorder-app)|[screen-recorder-app](https://aur.archlinux.org/packages/screen-recorder-app)||
+|**scribobulate**|[scribobulate-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/scribobulate-bin)|[scribobulate-bin](https://aur.archlinux.org/packages/scribobulate-bin)||
 |**scripthaus**|[scripthaus](https://github.com/zxp19821005/My_AUR_Files/tree/main/scripthaus) <br> [scripthaus-git](https://github.com/zxp19821005/My_AUR_Files/tree/main/scripthaus-git)|[scripthaus](https://aur.archlinux.org/packages/scripthaus) <br> [scripthaus-git](https://aur.archlinux.org/packages/scripthaus-git)||
 |**scripts-manager**|[scripts-manager-git](https://github.com/zxp19821005/My_AUR_Files/tree/main/scripts-manager-git)|[scripts-manager-git](https://aur.archlinux.org/packages/scripts-manager-git)||
 |**scriptorium**|[scriptorium-git](https://github.com/zxp19821005/My_AUR_Files/tree/main/scriptorium-git)|[scriptorium-git](https://aur.archlinux.org/packages/scriptorium-git)||
