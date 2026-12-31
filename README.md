@@ -937,6 +937,7 @@
 |**moonplayer**|[moonplayer-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/moonplayer-bin)|[moonplayer-bin](https://aur.archlinux.org/packages/moonplayer-bin)||
 |**moose**|[moose-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/moose-bin)|[moose-bin](https://aur.archlinux.org/packages/moose-bin)||
 |**mootool**|[mootool-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mootool-bin)|[mootool-bin](https://aur.archlinux.org/packages/mootool-bin)||
+|**mootool-next-compose**|[mootool-next-compose-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mootool-next-compose-bin)|[mootool-next-compose-bin](https://aur.archlinux.org/packages/mootool-next-compose-bin)||
 |**mootool-next-cpui**|[mootool-next-cpui-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mootool-next-cpui-bin)|[mootool-next-cpui-bin](https://aur.archlinux.org/packages/mootool-next-cpui-bin)||
 |**mootool-next-electron**|[mootool-next-electron-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mootool-next-electron-bin)|[mootool-next-electron-bin](https://aur.archlinux.org/packages/mootool-next-electron-bin)||
 |**mootool-next-flutter**|[mootool-next-flutter-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mootool-next-flutter-bin)|[mootool-next-flutter-bin](https://aur.archlinux.org/packages/mootool-next-flutter-bin)||
