@@ -951,6 +951,7 @@
 |**mqtt5-explorer**|[mqtt5-explorer-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mqtt5-explorer-bin)|[mqtt5-explorer-bin](https://aur.archlinux.org/packages/mqtt5-explorer-bin)||
 |**mqttx**|[mqttx-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mqttx-bin)<br>[mqttx-git](https://github.com/zxp19821005/My_AUR_Files/tree/main/mqttx-git)|[mqttx-bin](https://aur.archlinux.org/packages/mqttx-bin)<br>[mqttx-git](https://aur.archlinux.org/packages/mqttx-git)||
 |**ms-365-electron**|[ms-365-electron](https://github.com/zxp19821005/My_AUR_Files/tree/main/ms-365-electron)|[ms-365-electron](https://aur.archlinux.org/packages/ms-365-electron)||
+|**mte**|[mte-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mte-bin)|[mte-bin](https://aur.archlinux.org/packages/mte-bin)||
 |**mterm**|[mterm-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mterm-bin)|[mterm-bin](https://aur.archlinux.org/packages/mterm-bin)||
 |**mubu**|[mubu-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mubu-bin)|[mubu-bin](https://aur.archlinux.org/packages/mubu-bin)||
 |**mudita-center**|[mudita-center-bin](https://github.com/zxp19821005/My_AUR_Files/tree/main/mudita-center-bin)|[mudita-center-bin](https://aur.archlinux.org/packages/mudita-center-bin)||
