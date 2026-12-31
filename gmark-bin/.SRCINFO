@@ -1,0 +1,21 @@
+pkgbase = gmark-bin
+	pkgdesc = Local-first desktop workbench built with Rust & GPUI for Markdown, Typst, fast code viewing & zero-LSP navigation, JSON/JSONL, CSV/TSV, SVG, and PDF. | 基于 Rust + GPUI 的本地优先桌面工作台，支持 Markdown、Typst、代码阅读与零 LSP 导航、JSON/JSONL、CSV/TSV、SVG 与 PDF。
+	pkgver = 0.2.31
+	pkgrel = 1
+	url = https://github.com/kongweiguang/Gmark
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = imagemagick
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libxkbcommon-x11
+	depends = libxkbcommon
+	depends = libxcb
+	provides = gmark=0.2.31
+	conflicts = gmark
+	options = !strip
+	source = gmark-0.2.31.deb::https://github.com/kongweiguang/Gmark/releases/download/v0.2.31/gmark-v0.2.31-linux-x86_64.deb
+	sha256sums = ab220dc9b112abc448649affcac4f0836b35ffcc826724c8c719a75bd08ad994
+
+pkgname = gmark-bin
